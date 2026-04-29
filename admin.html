@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoteSecure – Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="admin-page">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <i class="fas fa-vote-yea"></i>
+      <span>VoteSecure</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" onclick="showTab('overview', this)">
+        <i class="fas fa-tachometer-alt"></i> Overview
+      </a>
+      <a href="#" class="nav-item" onclick="showTab('results', this)">
+        <i class="fas fa-chart-bar"></i> Live Results
+      </a>
+      <a href="#" class="nav-item" onclick="showTab('voters', this)">
+        <i class="fas fa-users"></i> Voters
+      </a>
+      <a href="#" class="nav-item" onclick="showTab('candidates', this)">
+        <i class="fas fa-user-tie"></i> Candidates
+      </a>
+      <a href="#" class="nav-item" onclick="showTab('logs', this)">
+        <i class="fas fa-list-alt"></i> Audit Logs
+      </a>
+      <a href="#" class="nav-item" onclick="showTab('settings', this)">
+        <i class="fas fa-cog"></i> Settings
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-outline sm full" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="admin-main">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="hamburger-admin" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="topbar-title" id="topbar-title">Overview</div>
+      <div class="topbar-right">
+        <span class="admin-badge"><i class="fas fa-user-shield"></i> Admin</span>
+        <div class="live-indicator"><span class="pulse"></span> Live</div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+
+      <!-- ===== OVERVIEW TAB ===== -->
+      <div class="tab-panel active" id="tab-overview">
+        <div class="stats-grid">
+          <div class="stat-card blue">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-info">
+              <span class="stat-val" id="stat-total-voters">10</span>
+              <span class="stat-lbl">Total Voters</span>
+            </div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+            <div class="stat-info">
+              <span class="stat-val" id="stat-votes-cast">0</span>
+              <span class="stat-lbl">Votes Cast</span>
+            </div>
+          </div>
+          <div class="stat-card orange">
+            <div class="stat-icon"><i class="fas fa-hourglass-half"></i></div>
+            <div class="stat-info">
+              <span class="stat-val" id="stat-pending">10</span>
+              <span class="stat-lbl">Pending</span>
+            </div>
+          </div>
+          <div class="stat-card purple">
+            <div class="stat-icon"><i class="fas fa-percentage"></i></div>
+            <div class="stat-info">
+              <span class="stat-val" id="stat-turnout">0%</span>
+              <span class="stat-lbl">Turnout</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-trophy"></i> Current Leader</h3>
+            </div>
+            <div class="leader-display" id="leader-display">
+              <p class="no-data">No votes cast yet</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-clock"></i> Recent Activity</h3>
+            </div>
+            <div class="activity-list" id="activity-list">
+              <p class="no-data">No activity yet</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Turnout progress -->
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fas fa-chart-pie"></i> Voter Turnout</h3>
+          </div>
+          <div class="turnout-bar-wrap">
+            <div class="turnout-bar">
+              <div class="turnout-fill" id="turnout-fill" style="width:0%"></div>
+            </div>
+            <span id="turnout-label">0 / 10 voters</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== RESULTS TAB ===== -->
+      <div class="tab-panel" id="tab-results">
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fas fa-chart-bar"></i> Live Vote Results</h3>
+            <button class="btn btn-outline sm" onclick="refreshResults()">
+              <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+          </div>
+          <div class="results-list" id="results-list"></div>
+        </div>
+      </div>
+
+      <!-- ===== VOTERS TAB ===== -->
+      <div class="tab-panel" id="tab-voters">
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fas fa-users"></i> Voter Registry</h3>
+            <div class="header-actions">
+              <input type="text" class="search-input" placeholder="Search voters..." oninput="filterVoters(this.value)" />
+              <button class="btn btn-primary sm" onclick="exportVoters()">
+                <i class="fas fa-download"></i> Export
+              </button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="voters-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Voter ID</th>
+                  <th>Username</th>
+                  <th>Name</th>
+                  <th>Status</th>
+                  <th>Voted For</th>
+                  <th>Time</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="voters-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== CANDIDATES TAB ===== -->
+      <div class="tab-panel" id="tab-candidates">
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fas fa-user-tie"></i> Candidate Management</h3>
+            <button class="btn btn-primary sm" onclick="openAddCandidate()">
+              <i class="fas fa-plus"></i> Add Candidate
+            </button>
+          </div>
+          <div class="candidates-admin-grid" id="candidates-admin-grid"></div>
+        </div>
+      </div>
+
+      <!-- ===== LOGS TAB ===== -->
+      <div class="tab-panel" id="tab-logs">
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fas fa-list-alt"></i> Audit Logs</h3>
+            <button class="btn btn-outline sm" onclick="clearLogs()">
+              <i class="fas fa-trash"></i> Clear
+            </button>
+          </div>
+          <div class="logs-list" id="logs-list">
+            <p class="no-data">No logs yet</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SETTINGS TAB ===== -->
+      <div class="tab-panel" id="tab-settings">
+        <div class="settings-grid">
+          <div class="card">
+            <div class="card-header"><h3><i class="fas fa-poll"></i> Election Settings</h3></div>
+            <div class="settings-form">
+              <div class="form-group">
+                <label>Election Title</label>
+                <input type="text" id="election-title" value="General Election 2026" />
+              </div>
+              <div class="form-group">
+                <label>Election Date</label>
+                <input type="date" id="election-date" value="2026-04-29" />
+              </div>
+              <div class="form-group">
+                <label>Voting Status</label>
+                <select id="voting-status">
+                  <option value="open">Open</option>
+                  <option value="closed">Closed</option>
+                  <option value="paused">Paused</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" onclick="saveSettings()">
+                <i class="fas fa-save"></i> Save Settings
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3><i class="fas fa-shield-alt"></i> Security</h3></div>
+            <div class="settings-form">
+              <div class="form-group">
+                <label>Change Admin Password</label>
+                <input type="password" id="new-pass" placeholder="New password" />
+              </div>
+              <div class="form-group">
+                <input type="password" id="confirm-pass" placeholder="Confirm password" />
+              </div>
+              <button class="btn btn-primary" onclick="changePassword()">
+                <i class="fas fa-key"></i> Update Password
+              </button>
+            </div>
+          </div>
+
+          <div class="card danger-zone">
+            <div class="card-header"><h3><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3></div>
+            <div class="settings-form">
+              <p>These actions are irreversible. Proceed with caution.</p>
+              <button class="btn btn-danger" onclick="resetAllVotes()">
+                <i class="fas fa-redo"></i> Reset All Votes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Add Candidate Modal -->
+  <div class="modal-overlay" id="add-candidate-modal">
+    <div class="modal">
+      <h3><i class="fas fa-user-plus"></i> Add Candidate</h3>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="new-candidate-name" placeholder="Candidate name" />
+      </div>
+      <div class="form-group">
+        <label>Party / Affiliation</label>
+        <input type="text" id="new-candidate-party" placeholder="Party name" />
+      </div>
+      <div class="form-group">
+        <label>Emoji / Icon</label>
+        <input type="text" id="new-candidate-emoji" placeholder="e.g. 🏛️" maxlength="2" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeAddCandidate()">Cancel</button>
+        <button class="btn btn-primary" onclick="addCandidate()"><i class="fas fa-plus"></i> Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

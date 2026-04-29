@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoteSecure – Login</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="auth-page">
+
+  <div class="auth-container">
+    <div class="auth-brand">
+      <i class="fas fa-vote-yea"></i>
+      <h1>VoteSecure</h1>
+      <p>Secure Online Voting Platform</p>
+    </div>
+
+    <!-- ===== LOGIN CARD ===== -->
+    <div class="auth-card card-enter" id="login-card">
+      <h2><i class="fas fa-sign-in-alt"></i> Sign In</h2>
+      <p class="auth-sub">Enter your Voter ID and password to continue</p>
+
+      <div class="alert" id="login-alert"></div>
+
+      <form id="login-form" autocomplete="off">
+        <div class="form-group">
+          <label for="login-id">Username</label>
+          <div class="input-wrap">
+            <i class="fas fa-user"></i>
+            <input type="text" id="login-id" placeholder="Enter your username" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="login-pass">Password</label>
+          <div class="input-wrap">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="login-pass" placeholder="Enter your password" required />
+            <button type="button" class="toggle-pass" onclick="togglePass('login-pass', this)">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary full">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        New voter? <a href="#" onclick="switchCard('signup')">Register here</a>
+      </p>
+    </div>
+
+    <!-- ===== SIGNUP CARD ===== -->
+    <div class="auth-card card-enter" id="signup-card" style="display:none;">
+      <h2><i class="fas fa-user-plus"></i> Register</h2>
+      <p class="auth-sub">Create your voter account to participate</p>
+
+      <div class="alert" id="signup-alert"></div>
+
+      <form id="signup-form" autocomplete="off">
+        <div class="form-group">
+          <label for="signup-fullname">Full Name</label>
+          <div class="input-wrap">
+            <i class="fas fa-user"></i>
+            <input type="text" id="signup-fullname" placeholder="Your full name" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="signup-username">Username</label>
+          <div class="input-wrap">
+            <i class="fas fa-at"></i>
+            <input type="text" id="signup-username" placeholder="Choose a username" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="signup-email">Email Address</label>
+          <div class="input-wrap">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="signup-email" placeholder="Your email address" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="signup-phone">Phone Number</label>
+          <div class="input-wrap">
+            <i class="fas fa-phone"></i>
+            <input type="tel" id="signup-phone" placeholder="Your phone number" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="signup-pass">Create Password</label>
+          <div class="input-wrap">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="signup-pass" placeholder="Choose your own password" required />
+            <button type="button" class="toggle-pass" onclick="togglePass('signup-pass', this)">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <div class="password-strength">
+            <div class="strength-bar">
+              <div class="strength-fill" id="strength-fill"></div>
+            </div>
+            <span id="strength-label">Enter a password</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="signup-confirm">Confirm Password</label>
+          <div class="input-wrap">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="signup-confirm" placeholder="Repeat your password" required />
+            <button type="button" class="toggle-pass" onclick="togglePass('signup-confirm', this)">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="agree-terms" required />
+            <span>I agree to the <a href="#">Terms & Conditions</a></span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary full">
+          <i class="fas fa-user-plus"></i> Create Account
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        Already registered? <a href="#" onclick="switchCard('login')">Sign in</a>
+      </p>
+    </div>
+
+    <!-- ===== CREDENTIALS CARD (shown after signup) ===== -->
+    <div class="auth-card card-enter" id="credentials-card" style="display:none;">
+      <div class="cred-icon"><i class="fas fa-shield-alt"></i></div>
+      <h2>Your Login Credentials</h2>
+      <p class="auth-sub cred-warning">
+        <i class="fas fa-exclamation-triangle"></i>
+        Save these now — they will <strong>not</strong> be shown again!
+      </p>
+
+      <div class="credentials-box">
+        <div class="cred-row">
+          <span class="cred-label"><i class="fas fa-at"></i> Username</span>
+          <div class="cred-value-wrap">
+            <span class="cred-value" id="show-username"></span>
+            <button class="copy-btn" onclick="copyText('show-username', this)" title="Copy">
+              <i class="fas fa-copy"></i>
+            </button>
+          </div>
+        </div>
+        <div class="cred-row">
+          <span class="cred-label"><i class="fas fa-id-badge"></i> Voter ID</span>
+          <div class="cred-value-wrap">
+            <span class="cred-value" id="show-voter-id"></span>
+            <button class="copy-btn" onclick="copyText('show-voter-id', this)" title="Copy">
+              <i class="fas fa-copy"></i>
+            </button>
+          </div>
+        </div>
+        <div class="cred-row">
+          <span class="cred-label"><i class="fas fa-lock"></i> Password</span>
+          <div class="cred-value-wrap">
+            <span class="cred-value" style="letter-spacing:3px;">••••••••</span>
+            <span style="font-size:0.75rem; color:var(--success);"><i class="fas fa-check-circle"></i> Your chosen password</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-outline full" onclick="downloadCredentials()">
+        <i class="fas fa-download"></i> Download as Text File
+      </button>
+
+      <button class="btn btn-primary full" style="margin-top:0.7rem;" onclick="goToLogin()">
+        <i class="fas fa-sign-in-alt"></i> Go to Sign In
+      </button>
+    </div>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

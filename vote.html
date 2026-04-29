@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoteSecure – Cast Your Vote</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="vote-page">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-brand"><i class="fas fa-vote-yea"></i> VoteSecure</div>
+      <div class="nav-right">
+        <span class="voter-badge"><i class="fas fa-user-check"></i> <span id="voter-name-nav">Voter</span></span>
+        <span class="voter-id-badge"><i class="fas fa-id-badge"></i> <span id="voter-id-nav"></span></span>
+        <button class="btn btn-outline sm" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="vote-main">
+
+    <!-- Already voted screen -->
+    <div class="voted-screen" id="voted-screen" style="display:none;">
+      <div class="voted-card">
+        <div class="voted-icon"><i class="fas fa-check-circle"></i></div>
+        <h2>Vote Submitted!</h2>
+        <p>Thank you for participating in the General Election 2026.</p>
+        <div class="voted-receipt" id="voted-receipt"></div>
+
+        <!-- Live progress after voting -->
+        <div class="post-vote-results" id="post-vote-results"></div>
+
+        <button class="btn btn-outline" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+
+    <!-- Voting screen -->
+    <div id="voting-screen">
+      <div class="vote-header">
+        <h1><i class="fas fa-poll"></i> General Election 2026</h1>
+        <p>Select one candidate below and submit your vote. Each voter may vote only once.</p>
+        <div class="election-meta">
+          <span><i class="fas fa-calendar"></i> April 29, 2026</span>
+          <span><i class="fas fa-users"></i> <span id="total-votes-count">0</span> votes cast</span>
+          <span><i class="fas fa-shield-alt"></i> Encrypted & Secure</span>
+        </div>
+      </div>
+
+      <!-- Live progress bar summary -->
+      <div class="live-summary" id="live-summary"></div>
+
+      <!-- Candidates -->
+      <div class="candidates-list" id="candidates-list"></div>
+
+      <div class="vote-action">
+        <div class="selected-info" id="selected-info">
+          <i class="fas fa-info-circle"></i> No candidate selected yet
+        </div>
+        <button class="btn btn-primary lg" id="submit-vote-btn" onclick="submitVote()" disabled>
+          <i class="fas fa-paper-plane"></i> Submit My Vote
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Confirm Modal -->
+  <div class="modal-overlay" id="confirm-modal">
+    <div class="modal">
+      <div class="modal-icon"><i class="fas fa-exclamation-triangle"></i></div>
+      <h3>Confirm Your Vote</h3>
+      <p>You are about to vote for:</p>
+      <div class="modal-candidate" id="modal-candidate-name"></div>
+      <p class="modal-warning"><i class="fas fa-lock"></i> This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="confirmVote()"><i class="fas fa-check"></i> Yes, Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="vote.js"></script>
+</body>
+</html>
